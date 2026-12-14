@@ -43,7 +43,7 @@ main{max-width:1200px;margin:0 auto;padding:8px 16px 40px}
 .foto{position:relative;aspect-ratio:1/1;background:var(--bg2);border-radius:16px;overflow:hidden;display:block}
 .foto img{width:100%;height:100%;object-fit:contain;display:block}
 .foto.vazia{display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:14px}
-.foto .tag{position:absolute;left:8px;bottom:8px;background:var(--rosa-bg);color:#7A2547;font-size:12px;font-weight:500;padding:4px 10px;border-radius:99px;max-width:calc(100% - 16px)}
+.foto .tag{position:absolute;left:8px;bottom:8px;background:var(--rosa-bg);color:#7A2547;font-size:12px;font-weight:500;padding:4px 10px;border-radius:99px;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fav{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);z-index:2}
 .fav[aria-pressed=true]{color:var(--rosa)}
 .fav[aria-pressed=true] svg{fill:currentColor}
