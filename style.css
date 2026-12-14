@@ -226,4 +226,4 @@ footer.rod{text-align:center;color:var(--mut);font-size:13px;padding:24px 16px 3
 .rbs.carregando::after{content:"";position:absolute;width:16px;height:16px;border:2px solid rgba(0,0,0,.2);border-top-color:#1D1D1F;border-radius:50%;animation:gira .7s linear infinite}
 .bt.sec:disabled{color:#A1A1A6}
 /* produto: botoes lado a lado em tela larga, empilhados no celular */
-@media(min-width:900px){.barra{flex-direction:row}.barra .bt{flex:1}}
+@media(min-width:900px){.barra{flex-direction:row}.barra .bt{flex:1 1 0;white-space:nowrap}.barra .bt.go{flex:1.4 1 0}.barra .bt.sec{padding:0 12px}}
