@@ -1,1 +1,14 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>USA Finds</title></head><body style="font-family:-apple-system,system-ui,sans-serif;text-align:center;padding:64px 16px"><p>Página não encontrada.</p><a href="./">Voltar</a></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Finds USA</title>
+<style>body{font-family:-apple-system,system-ui,sans-serif;text-align:center;padding:60px 20px;color:#444}a{color:#111;font-weight:700}</style></head><body>
+<p id="t">Página não encontrada.</p><p><a id="l" href="/">Ir para a loja</a></p>
+<p><a id="tl" href="/termos.html">Termos de compra</a></p>
+<script>
+// atalho <base>/p/<slug> -> <base>/produto.html?p=<slug> (base = / no domínio próprio, /usa-finds/ no github.io)
+var m=location.pathname.match(/^(.*\/)p\/([a-z0-9-]+)\/?$/);
+if(m){document.getElementById('t').textContent='Abrindo...';location.replace(m[1]+'produto.html?p='+m[2]+location.hash)}
+else if(/^\/usa-finds\//.test(location.pathname)){document.getElementById('l').href='/usa-finds/';document.getElementById('tl').href='/usa-finds/termos.html'}
+</script></body></html>

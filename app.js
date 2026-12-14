@@ -1,7 +1,6 @@
-/* USA Finds - previa de design. Usa as mesmas APIs da loja atual (Supabase Edge Functions). */
+/* Finds USA - loja. APIs: Supabase Edge Functions. */
 const FN='https://zjblxxwpfgrpjtpduyvm.supabase.co/functions/v1/';
 const API=FN+'checkout',CART=FN+'carrinho',ENC=FN+'encomendar',SOL=FN+'solicitar';
-const SIM=new URLSearchParams(location.search).get('sim'); /* so visual: esgotado | reservado */
 const RETIRADA='Retirada em Sorocaba a partir de 28/12. A partir dessa data também teremos opções de envio.';
 const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const $=id=>document.getElementById(id);
@@ -83,8 +82,8 @@ function chrome(tipo){
     ?h('button',{class:'ib',type:'button','aria-label':'Buscar',onclick:()=>{scrollTo({top:0,behavior:'smooth'});const i=$('q');i&&i.focus()}},ico('search'))
     :h('button',{class:'ib',type:'button','aria-label':'Voltar',onclick:voltar},ico('back'));
   const dir=h('a',{class:'ib',href:'carrinho.html','aria-label':'Sacola'},ico('bag'),h('b',{id:'uf-n',hidden:true}));
-  hd.append(esq,h('a',{class:'logo',href:'./'},'USA Finds'),dir);document.body.prepend(hd);
-  document.body.append(h('footer','rod',h('a',{href:'termos.html'},'Termos de compra')));
+  hd.append(esq,h('a',{class:'logo',href:'./'},'Finds USA'),dir);document.body.prepend(hd);
+  document.body.append(h('footer','rod',h('div',null,'Finds USA'),h('a',{href:'termos.html'},'Termos de compra')));
   const on=()=>hd.classList.toggle('rolou',scrollY>4);addEventListener('scroll',on,{passive:true});on();
 }
 function pinta(){
@@ -133,8 +132,6 @@ async function get(slug){
   const x=await fetch(API+(slug?'?slug='+encodeURIComponent(slug):''));if(!x.ok)return null;
   const j=await x.json();if(j.agora)VOFF=new Date(j.agora).getTime()-Date.now();
   let ps=(j.produtos||[]).map(enriquece);
-  if(SIM==='esgotado')ps.forEach(p=>{if(p.slug==='gucci-flora'){p.estoque=0;p.disponivel=0;p.reservado=0;p.libera_em=null}});
-  if(SIM==='reservado')ps.forEach(p=>{if(p.slug==='olaplex-3-7'){p.disponivel=0;p.reservado=1;p.libera_em=new Date(Date.now()+VOFF+8*60000+20000).toISOString()}});
   return ps}
 const liberaMs=p=>p.libera_em&&!meu(p)?new Date(p.libera_em).getTime()-(Date.now()+VOFF):null;
 function tagIndisp(p){
@@ -142,7 +139,7 @@ function tagIndisp(p){
   if(p.estoque<=0)return 'Esgotado · Encomendar';
   if(meu(p))return 'Na sua sacola';
   const ms=liberaMs(p);return ms==null?'Reservado':'Reservado · até '+Math.max(1,Math.ceil(ms/60000))+' min'}
-const lnk=p=>'produto.html?p='+encodeURIComponent(p.slug)+(SIM?'&sim='+SIM:'');
+const lnk=p=>'produto.html?p='+encodeURIComponent(p.slug);
 
 const F0=()=>({q:'',cats:new Set(),marcas:new Set(),min:'',max:'',ordem:'rel',fav:false});
 function filtra(ps,F){
@@ -305,7 +302,6 @@ function encomendar(p){
     if(!c.checked)return m.textContent='Marque a caixa para continuar.';
     b.classList.add('carregando');
     try{
-      if(SIM){m.className='msg ok';m.textContent='Modo de teste visual: nada foi enviado.';b.hidden=true;return}
       const x=await fetch(ENC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slug:p.slug,nome:n.value.trim(),telefone:t.value,aceite:true,site:hi.value})});
       const j=await x.json().catch(()=>({}));
       if(j.ok){m.className='msg ok';m.textContent='Pedido de aviso registrado. Se o produto voltar, avisamos pelo WhatsApp.';b.hidden=true;return}
@@ -321,7 +317,10 @@ async function produto(){
     try{const a=JSON.stringify([p.disponivel,p.estoque,p.libera_em]);await carrega();if(JSON.stringify([p.disponivel,p.estoque,p.libera_em])!==a)desenha()}catch(e){}busca=false}
   function desenha(){
     clearInterval(rel);clearInterval(poll);R.className='';R.textContent='';
-    document.title=p.nome+' | USA Finds';
+    document.title=p.nome+' | Finds USA';
+    const og=(k,v)=>{const e=document.querySelector('meta[property="'+k+'"]');if(e)e.setAttribute('content',v)};
+    og('og:title',p.nome+' | Finds USA');og('og:url','https://findsusa.com.br/produto.html?p='+encodeURIComponent(p.slug));
+    const tw=document.querySelector('meta[name="twitter:title"]');if(tw)tw.setAttribute('content',p.nome+' | Finds USA');
     const imgs=(p.imagens||[]).map((u,k)=>k?u:qimg(p.slug,u)),ok=p.disponivel>0,esg=p.estoque<=0,vars=Array.isArray(p.variacoes)?p.variacoes:[];
     let vsel=null;
     /* galeria */
