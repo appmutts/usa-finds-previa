@@ -84,6 +84,7 @@ function chrome(tipo){
     :h('button',{class:'ib',type:'button','aria-label':'Voltar',onclick:voltar},ico('back'));
   const dir=h('a',{class:'ib',href:'carrinho.html','aria-label':'Sacola'},ico('bag'),h('b',{id:'uf-n',hidden:true}));
   hd.append(esq,h('a',{class:'logo',href:'./'},'USA Finds'),dir);document.body.prepend(hd);
+  document.body.append(h('footer','rod',h('a',{href:'termos.html'},'Termos de compra')));
   const on=()=>hd.classList.toggle('rolou',scrollY>4);addEventListener('scroll',on,{passive:true});on();
 }
 function pinta(){
@@ -386,7 +387,7 @@ async function produto(){
         if(await reserva()){toast('Adicionado à sacola. Reservado por '+fmt(restante())+'.');await carrega();desenha();window.scrollTo({top:0,behavior:'smooth'})}
         else{trava(false);add.classList.remove('carregando')}};
       ac.append(now,add)}
-    d.append(m,h('div','espaco'),ac);
+    d.append(m,h('p','nota-tr','Sem troca ou devolução. ',h('a',{href:'termos.html'},'Veja os termos.')),h('div','espaco'),ac);
     if(!ac.parentNode)d.append(ac);
     R.append(h('div','prod',gal,d));
     document.body.classList.add('tem-barra');
@@ -487,16 +488,20 @@ async function sacola(){
     for(const i of ESTADO.itens){const mc=enriquece({nome:i.nome,slug:i.slug},0);
       rev.append(h('div','item mini',foto(i.imagem,i.nome,i.slug),h('div',null,h('div','nome',mc.curto),h('div','marca',i.quantidade+(i.quantidade===1?' unidade':' unidades')),h('div','preco',brl(i.preco_centavos*i.quantidade)))))}
     rev.append(...resumoLinhas());
-    s2.append(rev,h('div','pgto',ico('check',20),h('div',null,'Pix ou cartão, na página segura da InfinitePay.')),m,
+    const ace=h('input',{type:'checkbox',id:'aceite'}),aceL=h('label',{class:'aceite',for:'aceite'},ace,h('span',null,'Li e concordo com os ',h('a',{href:'termos.html',target:'_blank',rel:'noopener'},'termos de compra'),'.'));
+    pagar.disabled=true;ace.onchange=()=>{pagar.disabled=!ace.checked;if(ace.checked&&m.textContent==='Marque a caixa para continuar.')m.textContent=''};
+    s2.append(rev,aceL,h('div','pgto',ico('check',20),h('div',null,'Pix ou cartão, na página segura da InfinitePay.')),m,
       h('div','barra-fix',pagar),h('div',{style:'text-align:center;margin-top:8px'},h('button',{class:'link',type:'button',onclick:()=>{location.hash=''}},'Voltar à sacola')),h('div','espaco m'));
     f.onsubmit=async ev=>{ev.preventDefault();m.textContent='';
+      if(!ace.checked){m.textContent='Marque a caixa para continuar.';return}
       let d=dados;if(f.elements.nome){d={};for(const k of CAMPOS)d[k]=f.elements[k].value.trim()}
       const err=valida(d);if(err){m.textContent='Confira o campo: '+ROT[err].replace(' (opcional)','')+'.';const el=f.elements[err];if(el)el.focus();return}
       localStorage.setItem('uf_comprador',JSON.stringify(d));dados=d;
       pagar.classList.add('carregando');pagar.disabled=true;
-      try{const x=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({carrinho_id:carrinhoId(),comprador:d,redirect_url:location.origin+location.pathname.replace(/[^/]*$/,'')+'carrinho.html?obrigado=1'})});
+      try{const x=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({carrinho_id:carrinhoId(),comprador:d,aceite_termos:true,redirect_url:location.origin+location.pathname.replace(/[^/]*$/,'')+'carrinho.html?obrigado=1'})});
         const j=await x.json();
         if(!j.url){if(j.erro==='carrinho_vazio'){desenha();return}
+          if(j.erro==='termos'){m.textContent='Marque a caixa dos termos para continuar.';pagar.classList.remove('carregando');pagar.disabled=!ace.checked;return}
           if(j.erro==='indisponivel'){m.textContent='Um item acabou de esgotar. Remova-o para continuar.';pagar.classList.remove('carregando');pagar.disabled=false;return}throw 0}
         location.href=j.url;
       }catch(e){m.textContent='Não foi possível iniciar o pagamento. Tente novamente.';pagar.classList.remove('carregando');pagar.disabled=false}};
@@ -505,3 +510,7 @@ async function sacola(){
   }
   await desenha();addEventListener('uf-expirou',desenha);
 }
+
+function termos(){
+  chrome('termos');const R=$('r');R.className='pg';R.textContent='';
+  R.append(h('h1',null,'Termos de compra'),h('ul','termos',...['Os produtos são trazidos dos Estados Unidos, em poucas unidades.','Não fazemos troca nem devolução.','Confira o produto na hora da retirada em Sorocaba.','O pagamento é processado pela InfinitePay.','Retirada a partir de 28/12.'].map(t=>h('li',null,ico('check',20),h('span',null,t)))))}
