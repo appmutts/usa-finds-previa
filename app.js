@@ -211,7 +211,7 @@ function abrePedir(){
     t=campo(f,'WhatsApp com DDD','telefone',20,i=>{i.type='tel';i.inputMode='tel';i.autocomplete='tel';i.placeholder='(11) 99999-9999'});
   const [hp,hi]=honeypot(),c=h('input',{type:'checkbox',name:'aceite'});
   const l3=h('label','aceite',c,'Entendo que é só uma solicitação, sem compromisso de compra, e que meu WhatsApp será usado apenas para responder sobre este pedido.');
-  const b=h('button',{class:'bt bloco',type:'submit'},'Enviar solicitação');
+  const b=h('button',{class:'bt neutro bloco',type:'submit'},'Enviar solicitação');
   f.append(hp,l3,m);
   const fo=folha('Peça um produto',f,[b]);b.setAttribute('form','');b.onclick=()=>f.requestSubmit();
   f.onsubmit=async ev=>{ev.preventDefault();m.className='msg';
@@ -295,7 +295,7 @@ function encomendar(p){
   const n=campo(f,'Nome','nome',80,i=>{i.autocomplete='name'}),t=campo(f,'WhatsApp com DDD','telefone',20,i=>{i.type='tel';i.inputMode='tel';i.autocomplete='tel';i.placeholder='(11) 99999-9999'});
   const [hp,hi]=honeypot(),c=h('input',{type:'checkbox',name:'aceite'});
   f.append(hp,h('label','aceite',c,'Entendo que é só um pedido de aviso, sem compromisso de compra, e que meu WhatsApp será usado apenas para avisar sobre este produto.'),m);
-  const b=h('button',{class:'bt bloco',type:'button'},'Enviar pedido de aviso');
+  const b=h('button',{class:'bt neutro bloco',type:'button'},'Enviar pedido de aviso');
   const fo=folha('Encomendar',f,[b]);b.onclick=()=>f.requestSubmit();
   f.onsubmit=async ev=>{ev.preventDefault();m.className='msg';
     if(n.value.trim().length<2)return m.textContent='Informe seu nome.';

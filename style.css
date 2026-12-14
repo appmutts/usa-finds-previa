@@ -207,3 +207,5 @@ footer.rod{text-align:center;color:var(--mut);font-size:13px;padding:24px 16px 3
 .ordena input{accent-color:var(--ink);width:20px;height:20px;margin:0}
 .folha .pe .bt{white-space:nowrap;padding:0 16px}
 .folha .pe .bt.sec{flex:0 0 auto}
+@media(min-width:1000px){header.top{padding:0 max(0px,calc((100vw - 1200px)/2))}}
+.bt.neutro.carregando::after{border-color:rgba(255,255,255,.4);border-top-color:#fff}
