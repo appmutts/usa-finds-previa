@@ -13,7 +13,9 @@ h1,h2,h3{font-weight:600;margin:0;letter-spacing:-.01em}
 /* cabecalho */
 header.top{position:fixed;top:0;left:0;right:0;height:var(--hh);z-index:30;background:#fff;display:grid;grid-template-columns:56px 1fr 56px;align-items:center;border-bottom:1px solid transparent;transition:background .2s,border-color .2s}
 header.top.rolou{background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom-color:var(--line)}
-header.top .logo{text-align:center;font-weight:600;font-size:20px;letter-spacing:-.02em}
+header.top .logo{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;white-space:nowrap;font-weight:600;font-size:20px;letter-spacing:-.02em}
+header.top .logo img{width:36px;height:36px;border-radius:50%;flex:none;display:block}
+header.top .logo span{overflow:hidden;text-overflow:ellipsis}
 header.top .ib{width:44px;height:44px;display:flex;align-items:center;justify-content:center;margin:0 6px;position:relative;background:none;border:0;cursor:pointer;border-radius:50%}
 header.top .ib b{position:absolute;top:3px;right:1px;background:var(--rosa-t);color:#fff;font-size:11px;font-weight:600;min-width:18px;height:18px;line-height:18px;border-radius:99px;text-align:center;padding:0 4px}
 
@@ -109,7 +111,7 @@ main{max-width:1200px;margin:0 auto;padding:8px 16px 40px}
 /* produto */
 .prod{display:grid;gap:16px}
 .gal{position:relative}
-.gal .trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gal .trilho{touch-action:pan-x pan-y;overscroll-behavior-x:contain;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .gal .trilho::-webkit-scrollbar{display:none}
 .gal .slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1/1;background:var(--bg2);display:flex;align-items:center;justify-content:center;cursor:zoom-in;border:0;padding:0}
 .gal .slide img{width:100%;height:100%;object-fit:contain}
@@ -236,3 +238,5 @@ label.aceite a{color:var(--ink);text-decoration:underline;text-underline-offset:
 ul.termos{list-style:none;margin:16px 0;padding:0;max-width:560px}
 ul.termos li{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
 ul.termos li svg{flex:none;color:var(--verde);margin-top:2px}
+footer.rod .priv{margin:10px auto 0;max-width:340px;font-size:11px;line-height:1.4;color:var(--mut);opacity:.85}
+.priv-t{font-size:20px;margin:28px 0 10px}.priv-c p{margin:0 0 10px;color:#424245;line-height:1.5;font-size:15px}
